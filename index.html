@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jegan Bakery & Restaurant</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js for dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- jsPDF for PDF exports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- jsPDF AutoTable plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <!-- XLSX.js for Excel exports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Jegan Bakery & Restaurant</h1>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="nav" id="mainNav">
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-link active" data-tab="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-tab="bakery">Bakery</a></li>
+                        <li><a href="#" class="nav-link" data-tab="restaurant">Restaurant</a></li>
+                        <li><a href="#" class="nav-link" data-tab="production">Production Entry</a></li>
+                        <li><a href="#" class="nav-link" data-tab="revenue">Revenue</a></li>
+                        <li><a href="#" class="nav-link admin-only" data-tab="dashboard" style="display: none;">Sales Report</a></li>
+                        <li><a href="#" class="nav-link admin-only" data-tab="admin" style="display: none;">Admin Settings</a></li>
+                        <li><a href="#" class="nav-link" data-tab="contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn btn-outline admin-only" id="admin-settings-btn" title="Admin Settings" style="display: none;">
+                        <span>⚙️</span> Admin
+                    </button>
+                    <button class="btn btn-outline hidden" id="quickLogout">Logout</button>
+                    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                        <span>🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Screen (Shows First) -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container-main">
+            <div class="login-box">
+                <div class="login-header">
+                    <div class="login-logo">🍰</div>
+                    <h2>Jegan Bakery & Restaurant</h2>
+                    <p class="login-subtitle">Welcome! Please login to continue</p>
+                </div>
+                <form id="main-login-form" class="login-form-main">
+                    <div class="form-group login-form-group">
+                        <label for="login-user-type" class="login-label">
+                            <span class="label-icon">👤</span>
+                            User Type *
+                        </label>
+                        <select id="login-user-type" class="login-input" required>
+                            <option value="">Select User Type</option>
+                            <option value="admin">👨‍💼 Admin</option>
+                            <option value="manager">👔 Manager</option>
+                        </select>
+                    </div>
+                    <div class="form-group login-form-group">
+                        <label for="login-username" class="login-label">
+                            <span class="label-icon">🔑</span>
+                            Username *
+                        </label>
+                        <input type="text" id="login-username" class="login-input" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group login-form-group">
+                        <label for="login-password" class="login-label">
+                            <span class="label-icon">🔒</span>
+                            Password *
+                        </label>
+                        <input type="password" id="login-password" class="login-input" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group login-form-group">
+                        <label for="login-branch" class="login-label">
+                            <span class="label-icon">📍</span>
+                            Branch *
+                        </label>
+                        <select id="login-branch" class="login-input" required>
+                            <option value="">Select Branch</option>
+                            <option value="Manaparai">🏢 Manaparai</option>
+                            <option value="Trichy">🏢 Trichy</option>
+                            <option value="Madurai">🏢 Madurai</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block login-submit-btn">
+                        <span>🚀</span>
+                        Login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content hidden">
+        <!-- Home Page -->
+        <section id="home" class="tab-content active">
+            <div class="container">
+                <div class="home-hero">
+                    <h2>Welcome to Jegan Bakery & Restaurant</h2>
+                    <p class="subtitle">Fresh, Delicious, and Made with Love</p>
+                </div>
+                <div class="intro-section">
+                    <div class="intro-content">
+                        <h3>About Us</h3>
+                        <p>Jegan Bakery & Restaurant, located in Pothamettupatti, Trichy, is renowned for its delightful selection of fresh and tasty treats at reasonable prices. We pride ourselves on generous portions and a friendly atmosphere, making us a must-visit spot in the area.</p>
+                    </div>
+                </div>
+                <div class="services-section">
+                    <div class="service-card">
+                        <div class="service-icon">🍰</div>
+                        <h3>Bakery</h3>
+                        <p>Our bakery specializes in traditional sweets, delicious snacks, and refreshing beverages. From classic murukkus to modern treats, we offer a wide variety of fresh-baked goods.</p>
+                        <ul>
+                            <li>Sweets - Gulab Jamun, Rasgulla, and more</li>
+                            <li>Snacks - Murukku, Samosa, and traditional favorites</li>
+                            <li>Beverages - Tea, Coffee, and cold drinks</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🍽️</div>
+                        <h3>Restaurant</h3>
+                        <p>Our restaurant serves full meals and a variety of food items to cater to diverse tastes. Enjoy authentic flavors in a welcoming environment.</p>
+                        <ul>
+                            <li>Breakfast - Idli, Dosa, and morning favorites</li>
+                            <li>Meals - Complete thalis and traditional meals</li>
+                            <li>Starters, Veg & Non-Veg dishes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="founder-section">
+                    <h3>Meet Our Founder</h3>
+                    <div class="founder-content">
+                        <div class="founder-image">
+                            <div class="placeholder-image">👨‍🍳</div>
+                        </div>
+                        <div class="founder-info">
+                            <h4>Jegan</h4>
+                            <p>Founder and Owner</p>
+                            <p>Jegan has been instrumental in creating a welcoming environment where quality food and customer satisfaction are paramount. Located at Neruji Nagar, Pothamettupatti-621306, our establishment has become a beloved part of the community.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-social-section">
+                    <h3>Location & Connect With Us</h3>
+                    <div class="location-info">
+                        <p><strong>📍 Address:</strong></p>
+                        <p>Neruji Nagar, Pothamettupatti-621306<br>Trichy, Tamil Nadu, India</p>
+                    </div>
+                    <div class="social-media-handles">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon" id="facebook-link" target="_blank" aria-label="Facebook">
+                                <span class="social-icon-emoji">📘</span>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="#" class="social-icon" id="instagram-link" target="_blank" aria-label="Instagram">
+                                <span class="social-icon-emoji">📷</span>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="#" class="social-icon" id="whatsapp-link" target="_blank" aria-label="WhatsApp">
+                                <span class="social-icon-emoji">💬</span>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="#" class="social-icon" id="twitter-link" target="_blank" aria-label="Twitter">
+                                <span class="social-icon-emoji">🐦</span>
+                                <span>Twitter</span>
+                            </a>
+                            <a href="#" class="social-icon" id="youtube-link" target="_blank" aria-label="YouTube">
+                                <span class="social-icon-emoji">📺</span>
+                                <span>YouTube</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certificates Marquee -->
+                <div class="certificates-marquee-container">
+                    <div class="certificates-marquee">
+                        <div class="marquee-content">
+                            <span class="marquee-item">🏆 FICCI Certified</span>
+                            <span class="marquee-item">🍽️ FSSAI Licensed</span>
+                            <span class="marquee-item">📋 GST Registered</span>
+                            <span class="marquee-item">📜 Trade License</span>
+                            <span class="marquee-item">🏥 Health License</span>
+                            <span class="marquee-item">🔥 Fire Safety Certified</span>
+                            <span class="marquee-item">✅ ISO Certified</span>
+                            <span class="marquee-item">🌟 Quality Assured</span>
+                        </div>
+                        <div class="marquee-content" aria-hidden="true">
+                            <span class="marquee-item">🏆 FICCI Certified</span>
+                            <span class="marquee-item">🍽️ FSSAI Licensed</span>
+                            <span class="marquee-item">📋 GST Registered</span>
+                            <span class="marquee-item">📜 Trade License</span>
+                            <span class="marquee-item">🏥 Health License</span>
+                            <span class="marquee-item">🔥 Fire Safety Certified</span>
+                            <span class="marquee-item">✅ ISO Certified</span>
+                            <span class="marquee-item">🌟 Quality Assured</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bakery Tab -->
+        <section id="bakery" class="tab-content">
+            <div class="container">
+                <h2>Bakery</h2>
+                <div class="branch-indicator">Current Branch: <span data-branch-label></span></div>
+                
+                <!-- Menu Section -->
+                <div id="bakery-menu-section" class="pos-section">
+                    <div class="menu-controls">
+                        <input type="text" id="bakery-search" class="search-input" placeholder="Search items...">
+                        <div class="category-filters">
+                            <button class="filter-btn active" data-category="all">All</button>
+                            <button class="filter-btn" data-category="Sweets">Sweets</button>
+                            <button class="filter-btn" data-category="Snacks">Snacks</button>
+                            <button class="filter-btn" data-category="Beverages">Beverages</button>
+                        </div>
+                    </div>
+                    <div id="bakery-menu" class="menu-grid"></div>
+                    <button class="btn btn-primary" id="bakery-view-cart-btn">View Cart</button>
+                </div>
+
+                <!-- Cart Section -->
+                <div id="bakery-cart-section" class="pos-section hidden">
+                    <h3>Cart</h3>
+                    <div class="table-wrapper">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Item Name</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bakery-cart-items"></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-right"><strong>Total:</strong></td>
+                                    <td><strong id="bakery-cart-total">₹0</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-primary" id="bakery-add-items">Add Items</button>
+                        <button class="btn btn-secondary" id="bakery-back-to-menu">Back to Menu</button>
+                        <button class="btn btn-danger" id="bakery-clear-cart">Clear Cart</button>
+                        <button class="btn btn-success" id="bakery-proceed-payment">Proceed to Payment</button>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div id="bakery-payment-section" class="pos-section hidden">
+                    <h3>Payment</h3>
+                    <div class="payment-summary">
+                        <p><strong>Total Amount: ₹<span id="bakery-payment-total">0</span></strong></p>
+                    </div>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="bakery-payment-method" value="cash" checked>
+                            <span>Cash</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="bakery-payment-method" value="upi">
+                            <span>UPI / QR Scan</span>
+                        </label>
+                    </div>
+                    <div id="bakery-qr-display" class="qr-display hidden">
+                        <p>Scan QR Code to Pay</p>
+                        <img id="bakery-qr-image" src="" alt="QR Code" class="qr-image">
+                    </div>
+                    <div class="payment-actions">
+                        <button class="btn btn-secondary" id="bakery-back-to-cart">Back to Cart</button>
+                        <button class="btn btn-success" id="bakery-payment-done">Payment Done</button>
+                    </div>
+                </div>
+
+                <!-- Invoice Section -->
+                <div id="bakery-invoice-section" class="pos-section hidden">
+                    <div class="invoice-container" id="bakery-invoice">
+                        <div class="invoice-header">
+                            <h2>Jegan Bakery & Restaurant</h2>
+                            <p class="invoice-address">Neruji Nagar, Pothamettupatti-621306<br>Trichy, Tamil Nadu, India</p>
+                            <div class="invoice-meta">
+                                <div class="invoice-meta-row">
+                                    <span class="invoice-label">Invoice No:</span>
+                                    <span class="invoice-value" id="bakery-invoice-number"></span>
+                                </div>
+                                <div class="invoice-meta-row">
+                                    <span class="invoice-label">Date:</span>
+                                    <span class="invoice-value" id="bakery-invoice-date"></span>
+                                </div>
+                                <div class="invoice-meta-row">
+                                    <span class="invoice-label">Branch:</span>
+                                    <span class="invoice-value" id="bakery-invoice-branch"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invoice-body">
+                            <table class="invoice-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sno">S.No</th>
+                                        <th class="col-item">Item Name</th>
+                                        <th class="col-qty">Qty</th>
+                                        <th class="col-price">Unit Price</th>
+                                        <th class="col-total">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bakery-invoice-items"></tbody>
+                                <tfoot>
+                                    <tr class="invoice-total-row">
+                                        <td colspan="4" class="text-right"><strong>Grand Total:</strong></td>
+                                        <td class="invoice-grand-total"><strong id="bakery-invoice-total">₹0.00</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="invoice-footer">
+                            <p class="thank-you">Thank you for your visit! Visit us again soon.</p>
+                            <p class="invoice-note">This is a computer-generated invoice.</p>
+                        </div>
+                    </div>
+                    <div class="invoice-actions">
+                        <button class="btn btn-primary" id="bakery-print-invoice">Print Invoice</button>
+                        <button class="btn btn-secondary" id="bakery-back-to-menu-from-invoice">Back to Menu</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurant Tab -->
+        <section id="restaurant" class="tab-content">
+            <div class="container">
+                <h2>Restaurant</h2>
+                <div class="branch-indicator">Current Branch: <span data-branch-label></span></div>
+                
+                <!-- Menu Section -->
+                <div id="restaurant-menu-section" class="pos-section">
+                    <div class="menu-controls">
+                        <input type="text" id="restaurant-search" class="search-input" placeholder="Search items...">
+                        <div class="category-filters">
+                            <button class="filter-btn active" data-category="all">All</button>
+                            <button class="filter-btn" data-category="Breakfast">Breakfast</button>
+                            <button class="filter-btn" data-category="Meals">Meals</button>
+                            <button class="filter-btn" data-category="Starters">Starters</button>
+                            <button class="filter-btn" data-category="Veg">Veg</button>
+                            <button class="filter-btn" data-category="Non-Veg">Non-Veg</button>
+                        </div>
+                    </div>
+                    <div id="restaurant-menu" class="menu-grid"></div>
+                    <button class="btn btn-primary" id="restaurant-view-cart-btn">View Cart</button>
+                </div>
+
+                <!-- Cart Section -->
+                <div id="restaurant-cart-section" class="pos-section hidden">
+                    <h3>Cart</h3>
+                    <div class="table-wrapper">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Item Name</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="restaurant-cart-items"></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-right"><strong>Total:</strong></td>
+                                    <td><strong id="restaurant-cart-total">₹0</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-secondary" id="restaurant-back-to-menu">Back to Menu</button>
+                        <button class="btn btn-danger" id="restaurant-clear-cart">Clear Cart</button>
+                        <button class="btn btn-primary" id="restaurant-proceed-payment">Proceed to Payment</button>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div id="restaurant-payment-section" class="pos-section hidden">
+                    <h3>Payment</h3>
+                    <div class="payment-summary">
+                        <p><strong>Total Amount: ₹<span id="restaurant-payment-total">0</span></strong></p>
+                    </div>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="restaurant-payment-method" value="cash" checked>
+                            <span>Cash</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="restaurant-payment-method" value="upi">
+                            <span>UPI / QR Scan</span>
+                        </label>
+                    </div>
+                    <div id="restaurant-qr-display" class="qr-display hidden">
+                        <p>Scan QR Code to Pay</p>
+                        <img id="restaurant-qr-image" src="" alt="QR Code" class="qr-image">
+                    </div>
+                    <div class="payment-actions">
+                        <button class="btn btn-secondary" id="restaurant-back-to-cart">Back to Cart</button>
+                        <button class="btn btn-success" id="restaurant-payment-done">Payment Done</button>
+                    </div>
+                </div>
+
+                <!-- Invoice Section -->
+                <div id="restaurant-invoice-section" class="pos-section hidden">
+                    <div class="invoice-container" id="restaurant-invoice">
+                        <div class="invoice-header">
+                            <h2>Jegan Bakery & Restaurant</h2>
+                            <p class="invoice-address">Neruji Nagar, Pothamettupatti-621306<br>Trichy, Tamil Nadu, India</p>
+                            <div class="invoice-meta">
+                                <div class="invoice-meta-row">
+                                    <span class="invoice-label">Invoice No:</span>
+                                    <span class="invoice-value" id="restaurant-invoice-number"></span>
+                                </div>
+                                <div class="invoice-meta-row">
+                                    <span class="invoice-label">Date:</span>
+                                    <span class="invoice-value" id="restaurant-invoice-date"></span>
+                                </div>
+                                <div class="invoice-meta-row">
+                                    <span class="invoice-label">Branch:</span>
+                                    <span class="invoice-value" id="restaurant-invoice-branch"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invoice-body">
+                            <table class="invoice-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-sno">S.No</th>
+                                        <th class="col-item">Item Name</th>
+                                        <th class="col-qty">Qty</th>
+                                        <th class="col-price">Unit Price</th>
+                                        <th class="col-total">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="restaurant-invoice-items"></tbody>
+                                <tfoot>
+                                    <tr class="invoice-total-row">
+                                        <td colspan="4" class="text-right"><strong>Grand Total:</strong></td>
+                                        <td class="invoice-grand-total"><strong id="restaurant-invoice-total">₹0.00</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="invoice-footer">
+                            <p class="thank-you">Thank you for your visit! Visit us again soon.</p>
+                            <p class="invoice-note">This is a computer-generated invoice.</p>
+                        </div>
+                    </div>
+                    <div class="invoice-actions">
+                        <button class="btn btn-primary" id="restaurant-print-invoice">Print Invoice</button>
+                        <button class="btn btn-secondary" id="restaurant-back-to-menu-from-invoice">Back to Menu</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Production Entry Tab -->
+        <section id="production" class="tab-content">
+            <div class="container">
+                <h2>Production Entry</h2>
+                <div class="branch-indicator">Current Branch: <span data-branch-label></span></div>
+                <div class="section-header">
+                    <button class="btn btn-primary" id="add-production-entry">Add Entry</button>
+                    <div class="export-buttons">
+                        <button class="btn btn-secondary" id="export-production-pdf">Export PDF</button>
+                        <button class="btn btn-secondary" id="export-production-xls">Export XLS</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Item Name</th>
+                                <th>Date</th>
+                                <th>Quantity (kg)</th>
+                                <th>Avg ₹/kg</th>
+                                <th>Estimated Sales ₹</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="production-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Revenue Tab -->
+        <section id="revenue" class="tab-content">
+            <div class="container">
+                <h2>Revenue</h2>
+                <div class="branch-indicator">Current Branch: <span data-branch-label></span></div>
+                
+                <!-- Manager View (Simple Daily View) -->
+                <div id="revenue-manager-view">
+                    <p class="section-subtitle">Today's billing summary (synced from successful payments only).</p>
+                    <div class="daily-revenue-grid">
+                        <div class="summary-card">
+                            <h3>Today's Bakery Revenue</h3>
+                            <p class="amount" id="daily-bakery-revenue">₹0</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Today's Restaurant Revenue</h3>
+                            <p class="amount" id="daily-restaurant-revenue">₹0</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Today's Total Revenue</h3>
+                            <p class="amount" id="daily-total-revenue">₹0</p>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Bill No</th>
+                                    <th>Source</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="revenue-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin View (Advanced with Filters, Graphs, etc.) -->
+                <div id="revenue-admin-view" class="admin-only" style="display: none;">
+                    <div class="revenue-filters-section">
+                        <div class="filter-row">
+                            <div class="form-group">
+                                <label for="revenue-branch-filter">Branch</label>
+                                <select id="revenue-branch-filter" class="filter-input">
+                                    <option value="all">All Branches</option>
+                                    <option value="Manaparai">Manaparai</option>
+                                    <option value="Trichy">Trichy</option>
+                                    <option value="Madurai">Madurai</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="revenue-range-filter">Time Range</label>
+                                <select id="revenue-range-filter" class="filter-input">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                    <option value="yearly">Yearly</option>
+                                    <option value="custom">Custom Date</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="revenue-date-filter">Date</label>
+                                <input type="date" id="revenue-date-filter" class="filter-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="revenue-source-filter">Source</label>
+                                <select id="revenue-source-filter" class="filter-input">
+                                    <option value="Both">Both</option>
+                                    <option value="Bakery">Bakery</option>
+                                    <option value="Restaurant">Restaurant</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="revenue-apply-filter">Apply Filter</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="revenue-summary-cards">
+                        <div class="summary-card">
+                            <h3 id="revenue-filter-title">Filtered Revenue</h3>
+                            <p class="amount" id="revenue-filtered-total">₹0</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Bakery Revenue</h3>
+                            <p class="amount" id="revenue-filtered-bakery">₹0</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Restaurant Revenue</h3>
+                            <p class="amount" id="revenue-filtered-restaurant">₹0</p>
+                        </div>
+                    </div>
+
+                    <div class="revenue-charts-section">
+                        <div class="chart-container">
+                            <h3>Revenue Trend</h3>
+                            <canvas id="revenue-chart"></canvas>
+                        </div>
+                        <div class="top-sellers-container">
+                            <h3>Top Selling Items</h3>
+                            <div id="top-sellers-list" class="top-sellers-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <h3>Transaction Details</h3>
+                        <div class="export-buttons">
+                            <button class="btn btn-secondary" id="export-revenue-pdf">Export PDF</button>
+                            <button class="btn btn-secondary" id="export-revenue-xls">Export XLS</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="revenue-admin-table">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Bill No</th>
+                                    <th>Source</th>
+                                    <th>Branch</th>
+                                    <th>Items</th>
+                                    <th>Amount</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="revenue-admin-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales Report Tab -->
+        <section id="dashboard" class="tab-content">
+            <div class="container">
+                <h2>Sales Report</h2>
+                <div class="branch-indicator">Current Branch: <span data-branch-label></span></div>
+                <p class="section-subtitle">Daily highlights plus flexible filters for bakery and restaurant revenue.</p>
+                <div class="sales-daily-grid">
+                    <div class="analytics-card">
+                        <h3>Today's Bakery Revenue</h3>
+                        <p class="amount" id="sales-daily-bakery">₹0</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Today's Restaurant Revenue</h3>
+                        <p class="amount" id="sales-daily-restaurant">₹0</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Today's Combined Revenue</h3>
+                        <p class="amount" id="sales-daily-total">₹0</p>
+                    </div>
+                </div>
+                <div class="sales-filters">
+                    <div class="form-group">
+                        <label for="sales-source-filter">Source</label>
+                        <select id="sales-source-filter">
+                            <option value="Bakery">Bakery</option>
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Both">Bakery + Restaurant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sales-range-filter">Range</label>
+                        <select id="sales-range-filter">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                            <option value="custom">Custom Date</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sales-date-filter">Date</label>
+                        <input type="date" id="sales-date-filter">
+                    </div>
+                    <button class="btn btn-primary" id="sales-apply-filter">Apply Filter</button>
+                </div>
+                <div class="sales-result-card">
+                    <h3 id="sales-result-title">Filtered Total</h3>
+                    <p class="amount" id="sales-result-amount">₹0</p>
+                </div>
+                <div class="section-header">
+                    <div class="export-buttons">
+                        <button class="btn btn-secondary" id="export-dashboard-pdf">Export PDF</button>
+                        <button class="btn btn-secondary" id="export-dashboard-xls">Export XLS</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Tab -->
+        <section id="contact" class="tab-content">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <div class="contact-content">
+                    <div class="contact-form-section">
+                        <h3>Send us a Message</h3>
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Name *</label>
+                                <input type="text" id="contact-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-phone">Phone *</label>
+                                <input type="tel" id="contact-phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message *</label>
+                                <textarea id="contact-message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="contact-info-section">
+                        <h3>Get in Touch</h3>
+                        <div class="contact-info">
+                            <p><strong>Address:</strong></p>
+                            <p>Neruji Nagar, Pothamettupatti-621306<br>Trichy, Tamil Nadu</p>
+                            <div class="social-links">
+                                <a href="#" class="social-link" target="_blank" aria-label="Facebook">📘 Facebook</a>
+                                <a href="#" class="social-link" target="_blank" aria-label="Instagram">📷 Instagram</a>
+                                <a href="https://wa.me/919876543210" class="social-link" target="_blank" aria-label="WhatsApp">💬 WhatsApp</a>
+                            </div>
+                        </div>
+                        <div class="map-container">
+                            <iframe id="contact-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.1234567890123!2d78.12345678901234!3d10.12345678901234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDA3JzI0LjQiTiA3OMKwMDcnMjQuNCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                        <div class="certificates-section">
+                            <h3>Licenses & Certifications</h3>
+                            <div class="certificates-grid">
+                                <div class="certificate-icon" data-cert="fssai" title="FSSAI License">
+                                    <div class="cert-icon">🍽️</div>
+                                    <span>FSSAI</span>
+                                </div>
+                                <div class="certificate-icon" data-cert="ficci" title="FICCI Membership">
+                                    <div class="cert-icon">🏆</div>
+                                    <span>FICCI</span>
+                                </div>
+                                <div class="certificate-icon" data-cert="gst" title="GST Registration">
+                                    <div class="cert-icon">📋</div>
+                                    <span>GST</span>
+                                </div>
+                                <div class="certificate-icon" data-cert="trade" title="Trade License">
+                                    <div class="cert-icon">📜</div>
+                                    <span>Trade License</span>
+                                </div>
+                                <div class="certificate-icon" data-cert="health" title="Health License">
+                                    <div class="cert-icon">🏥</div>
+                                    <span>Health License</span>
+                                </div>
+                                <div class="certificate-icon" data-cert="fire" title="Fire Safety Certificate">
+                                    <div class="cert-icon">🔥</div>
+                                    <span>Fire Safety</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="branch-selector-section">
+                            <h3>Select Branch</h3>
+                            <select id="contact-branch-selector" class="branch-selector">
+                                <option value="Manaparai">Manaparai</option>
+                                <option value="Trichy">Trichy</option>
+                                <option value="Madurai">Madurai</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Tab -->
+        <section id="admin" class="tab-content admin-only" style="display: none;">
+            <div class="container">
+                <!-- Admin Dashboard -->
+                <div id="admin-dashboard-section">
+                    <div class="admin-header">
+                        <div>
+                            <h2>Admin Settings</h2>
+                            <div class="admin-context">
+                                <span class="admin-pill" id="admin-branch-pill">Branch: --</span>
+                                <span class="admin-pill" id="admin-user-pill">User: Guest</span>
+                                <span class="admin-pill" id="admin-role-pill">Role: viewer</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger" id="admin-logout">Logout</button>
+                    </div>
+                    
+                    <div class="admin-sections">
+                        <!-- Bakery Menu Management -->
+                        <div class="admin-section admin-only">
+                            <h3>Bakery Menu Management</h3>
+                            <div class="menu-management">
+                                <button class="btn btn-primary" id="add-bakery-item">Add Item</button>
+                                <div id="bakery-menu-admin" class="admin-menu-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- Restaurant Menu Management -->
+                        <div class="admin-section admin-only">
+                            <h3>Restaurant Menu Management</h3>
+                            <div class="menu-management">
+                                <button class="btn btn-primary" id="add-restaurant-item">Add Item</button>
+                                <div id="restaurant-menu-admin" class="admin-menu-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code Management -->
+                        <div class="admin-section admin-only">
+                            <h3>UPI/QR Code</h3>
+                            <div class="qr-management">
+                                <label for="qr-upload">Upload QR Code Image:</label>
+                                <input type="file" id="qr-upload" accept="image/*">
+                                <div id="qr-preview" class="qr-preview"></div>
+                            </div>
+                        </div>
+
+                        <!-- Backup & Restore -->
+                        <div class="admin-section admin-only">
+                            <h3>Backup & Restore</h3>
+                            <div class="backup-actions">
+                                <button class="btn btn-primary" id="download-backup">Download Backup</button>
+                                <label for="restore-backup" class="btn btn-secondary">Restore Backup
+                                    <input type="file" id="restore-backup" accept=".json" style="display: none;">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="admin-section admin-only hidden" id="admin-accounts-section">
+                            <div class="section-header">
+                                <h3>Admin Accounts</h3>
+                                <button class="btn btn-primary" id="add-admin-account">Add Admin Account</button>
+                            </div>
+                            <div id="admin-accounts-list" class="admin-menu-list"></div>
+                        </div>
+                        <div class="admin-section hidden" id="admin-manager-message">
+                            <p>Manager accounts can only use the billing screens. Contact your administrator for additional access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Production Entry Modal -->
+    <div id="production-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" id="close-production-modal">&times;</span>
+            <h3 id="production-modal-title">Add Production Entry</h3>
+            <form id="production-form">
+                <input type="hidden" id="production-entry-id">
+                <div class="form-group">
+                    <label for="production-item-name">Item Name *</label>
+                    <input type="text" id="production-item-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="production-date">Date *</label>
+                    <input type="date" id="production-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="production-quantity">Quantity (kg) *</label>
+                    <input type="number" id="production-quantity" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="production-avg-price">Avg ₹/kg *</label>
+                    <input type="number" id="production-avg-price" step="0.01" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-production">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Menu Item Modal -->
+    <div id="menu-item-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" id="close-menu-modal">&times;</span>
+            <h3 id="menu-modal-title">Add Menu Item</h3>
+            <form id="menu-item-form">
+                <input type="hidden" id="menu-item-id">
+                <input type="hidden" id="menu-item-type">
+                <div class="form-group">
+                    <label for="menu-item-name">Item Name *</label>
+                    <input type="text" id="menu-item-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="menu-item-price">Price (₹) *</label>
+                    <input type="number" id="menu-item-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="menu-item-category">Category *</label>
+                    <select id="menu-item-category" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="menu-item-image">Product Image (optional)</label>
+                    <input type="file" id="menu-item-image" accept="image/*">
+                    <div id="menu-item-image-preview" class="image-preview"></div>
+                    <small>Upload image from your device</small>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-menu-item">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Account Modal -->
+    <div id="admin-account-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close" id="close-admin-account-modal">&times;</span>
+            <h3 id="admin-account-modal-title">Add Admin Account</h3>
+            <form id="admin-account-form">
+                <input type="hidden" id="admin-account-id">
+                <div class="form-group">
+                    <label for="admin-account-name">Display Name *</label>
+                    <input type="text" id="admin-account-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-account-username">Username *</label>
+                    <input type="text" id="admin-account-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-account-password">Password *</label>
+                    <input type="text" id="admin-account-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-account-role">Role *</label>
+                    <select id="admin-account-role" required>
+                        <option value="manager">Manager</option>
+                        <option value="superadmin">Super Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Branch Access *</label>
+                    <div class="checkbox-list">
+                        <label class="checkbox-pill">
+                            <input type="checkbox" id="admin-account-branch-all" value="All">
+                            All Branches
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" class="admin-branch-option" value="Manaparai">
+                            Manaparai
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" class="admin-branch-option" value="Trichy">
+                            Trichy
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" class="admin-branch-option" value="Madurai">
+                            Madurai
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-admin-account">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/bakery.js"></script>
+    <script src="js/restaurant.js"></script>
+    <script src="js/production.js"></script>
+    <script src="js/revenue.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+
